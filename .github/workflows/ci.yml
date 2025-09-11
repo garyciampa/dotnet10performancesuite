@@ -28,9 +28,9 @@ jobs:
           dotnet-version: ${{ matrix.dotnet }}
       - name: Restore
         run: |
-          dotnet restore src/PerfSamples/PerfSamples.csproj -f ${{ matrix.framework }}
-          dotnet restore src/PerfDemo/PerfDemo.csproj -f ${{ matrix.framework }}
-          dotnet restore src/PerfBenchmarks/PerfBenchmarks.csproj -f ${{ matrix.framework }}
+          dotnet restore src/PerfSamples/PerfSamples.csproj --framework ${{ matrix.framework }}
+          dotnet restore src/PerfDemo/PerfDemo.csproj --framework ${{ matrix.framework }}
+          dotnet restore src/PerfBenchmarks/PerfBenchmarks.csproj --framework ${{ matrix.framework }}
       - name: Build for ${{ matrix.framework }}
         if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.framework == 'all' || github.event.inputs.framework == matrix.framework }}
         run: dotnet build -c Release -f ${{ matrix.framework }} --no-restore
