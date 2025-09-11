@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="680" height="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="StringConcat performance comparison .NET 9 vs .NET 10">
+  <style>
+    .axis { stroke: #333; stroke-width: 1; }
+    .grid { stroke: #ddd; stroke-width: 1; }
+    .label { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: #222; }
+    .title { font-size: 14px; font-weight: bold; }
+    .legend { font-size: 12px; }
+  </style>
+
+  <rect width="100%" height="100%" fill="#fff" />
+  <text x="20" y="24" class="title">StringConcatBenchmarks: .NET 9 vs .NET 10 (mean ns)</text>
+
+  <!-- chart area -->
+  <g transform="translate(60,40)">
+    <!-- grid lines and y labels -->
+    <g>
+      <!-- y grid at 0,50,100,150,200 -->
+      <line class="grid" x1="0" y1="200" x2="520" y2="200" />
+      <line class="grid" x1="0" y1="150" x2="520" y2="150" />
+      <line class="grid" x1="0" y1="100" x2="520" y2="100" />
+      <line class="grid" x1="0" y1="50"  x2="520" y2="50" />
+      <text class="label" x="-40" y="205">0</text>
+      <text class="label" x="-40" y="155">50</text>
+      <text class="label" x="-40" y="105">100</text>
+      <text class="label" x="-40" y="55">150</text>
+      <text class="label" x="-40" y="5">200</text>
+    </g>
+
+    <!-- bars: scale factor = 3 -->
+    <!-- Group 1: ConcatUsingPlus -->
+    <g transform="translate(20,0)">
+      <rect x="0"   y="200-41.568" width="30" height="41.568" fill="#4CAF50" />
+      <rect x="40"  y="200-36.531" width="30" height="36.531" fill="#2196F3" />
+      <text class="label" x="0" y="220">Plus</text>
+    </g>
+
+    <!-- Group 2: StringBuilder -->
+    <g transform="translate(180,0)">
+      <rect x="0"  y="200-180.564" width="30" height="180.564" fill="#4CAF50" />
+      <rect x="40" y="200-136.176" width="30" height="136.176" fill="#2196F3" />
+      <text class="label" x="-10" y="220">StringBuilder</text>
+    </g>
+
+    <!-- Group 3: StringCreate -->
+    <g transform="translate(360,0)">
+      <rect x="0"  y="200-45.648" width="30" height="45.648" fill="#4CAF50" />
+      <rect x="40" y="200-39.414" width="30" height="39.414" fill="#2196F3" />
+      <text class="label" x="-20" y="220">StringCreate</text>
+    </g>
+
+    <!-- Legend -->
+    <g transform="translate(420,10)">
+      <rect x="0" y="0" width="12" height="12" fill="#4CAF50" />
+      <text class="legend" x="18" y="11">.NET 9</text>
+      <rect x="0" y="20" width="12" height="12" fill="#2196F3" />
+      <text class="legend" x="18" y="31">.NET 10</text>
+    </g>
+
+  </g>
+
+</svg>
