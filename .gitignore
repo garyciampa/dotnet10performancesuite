@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# BenchmarkDotNet artifacts
+BenchmarkDotNet.Artifacts/
+
+# Rider
+.idea/
+
+# Visual Studio Code
+.vscode/

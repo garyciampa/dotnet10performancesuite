@@ -1,0 +1,10 @@
+# Normalize line endings and ensure common text files use LF in the repository
+* text=auto
+*.md text eol=lf
+*.html text eol=lf
+*.cs text eol=lf
+*.ps1 text eol=crlf
+*.sh text eol=lf
+
+# Ensure results are treated as text for diffs but they are optional to commit
+/results/* text

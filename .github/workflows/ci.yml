@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      framework:
+        description: 'Target framework to build (all, net9.0, net10.0)'
+        required: false
+        default: 'all'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - framework: net9.0
+            dotnet: '9.0'
+          - framework: net10.0
+            dotnet: '10.0.100-rc.1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: ${{ matrix.dotnet }}
+      - name: Restore
+        run: dotnet restore
+      - name: Build for ${{ matrix.framework }}
+        if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.framework == 'all' || github.event.inputs.framework == matrix.framework }}
+        run: dotnet build -c Release -f ${{ matrix.framework }} --no-restore
+
+  # Optional: a small benchmark job that can be manually enabled
+  benchmarks:
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && (github.event.inputs.framework == 'all' || github.event.inputs.framework == 'net10.0')
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: 10.0.100-rc.1
+      - name: Run a small subset of benchmarks
+        run: dotnet run -c Release --project src/PerfBenchmarks/PerfBenchmarks.csproj -- --filter "*PoolBenchmarks*"
