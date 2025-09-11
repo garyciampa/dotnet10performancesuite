@@ -4,6 +4,8 @@
 
 This repository contains small samples and benchmarks demonstrating performance improvements and modern patterns in .NET 10. The code is inspired by the Microsoft blog post: https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-10/
 
+![StringConcat comparison](results/stringconcat-comparison.svg)
+
 ## Structure
 
 - `src/PerfSamples`: class library with small sample implementations (loop vs LINQ, string concat idioms, JSON serialization examples, ArrayPool usage).
